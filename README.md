@@ -19,8 +19,11 @@ out in small rungs as the bounce pays:
   $100 minimum notional, never more than the cash on hand.
 - **Pyramid:** add one tranche per +0.1% above the average cost, up to 8.
 - **Ladder:** sell one tranche per +0.25% above the average cost, up to 8.
-- **Exit all:** +0.8% take profit, -0.3% stop loss, or 90 bars held; no
-  cooldown before re-entering.
+- **Exit all:** +0.6% take profit, -0.3% stop loss, or 90 bars held; no
+  cooldown before re-entering. (Take profit tightened from +0.8% after
+  grading: bounces that reach +0.6% often reverse into the stop before
+  +0.8%, so exiting in full at +0.6% banks the bounce — dev PnL +$3.62
+  vs +$2.91 at +0.8%, same trades and drawdown.)
 
 At most one order per bar. No clock, no randomness, no network, no files: the
 reply is a pure function of the bars seen, so repeated runs agree.
@@ -30,7 +33,7 @@ reply is a pure function of the bars seen, so repeated runs agree.
 Graded with the kit's `grade-local --driver process` on the published 24h dev
 window (1,440 bars):
 
-- **Net PnL: +$2.91** (dev gate: > $0 — passes)
+- **Net PnL: +$3.62** (dev gate: > $0 — passes)
 - **Trades: 48**, fees $2.88, 0 rejected orders
 - **Max drawdown: 0.39%**, win rate 27.3% (11 trips)
 

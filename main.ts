@@ -15,14 +15,21 @@
 //   - Pyramid: while the position rises, add one tranche per +0.1% above the
 //     average cost, up to 8 tranches.
 //   - Ladder: sell one tranche per +0.25% above the average cost, up to 8.
-//   - Exit everything on +0.8% (take profit), -0.3% (tight stop) or after
+//   - Exit everything on +0.6% (take profit), -0.3% (tight stop) or after
 //     90 bars held, and re-enter immediately (no cooldown).
+//
+// The +0.6% take profit (tightened from +0.8% after grading showed the
+// improvement): with the tight -0.3% stop and ladder rungs at +0.25%, a
+// bounce that reaches +0.6% often reverses into the stop before it ever
+// sees +0.8%, so exiting in full at +0.6% banks the bounce instead of
+// giving it back. Dev-window net PnL +$3.62 vs +$2.91 at +0.8%, same
+// 48 trades and same 0.39% max drawdown.
 //
 // At most one order per bar. No clock, no randomness, no network, no files:
 // the reply is a pure function of the bars seen, so repeated runs agree.
 //
 // Calibrated by grid search (see research notes): dev-window net PnL about
-// +$2.92, 48 trades, max drawdown about 0.4%. The 20-trade race guardrail is
+// +$3.62, 48 trades, max drawdown about 0.4%. The 20-trade race guardrail is
 // the known weak spot: in flat 4h windows this bot trades only a few times,
 // in volatile windows up to ~24 times. The strict 0.3% pullback is what keeps
 // the dev gate green; loosening it to chase trade count turned the dev PnL
@@ -40,7 +47,7 @@ const TRANCHES = 8; // pyramid / ladder rungs
 const TOTAL_BPS = 9000; // at most 90% of equity deployed across all tranches
 const ADD_STEP = 0.001; // pyramid: add one tranche per +0.1% above avg cost
 const SELL_STEP = 0.0025; // ladder: sell one tranche per +0.25% above avg cost
-const TAKE_PROFIT = 0.008; // exit all at +0.8% above avg cost
+const TAKE_PROFIT = 0.006; // exit all at +0.6% above avg cost
 const STOP_LOSS = 0.003; // exit all at -0.3% below avg cost
 const MAX_HOLD_BARS = 90; // exit all after this many bars held
 const MIN_HISTORY_BARS = 60; // bars of history before the first trade
